@@ -1,8 +1,8 @@
-"""Exact delta-hedged Greek P&L attribution (2nd-order Taylor decomposition).
+"""Modeled delta-hedged Greek P&L decomposition (2nd-order Taylor expansion).
 
-Works both for:
-  1. Single-snapshot scenario stress-testing (spot & IV shocks over dt), and
-  2. Multi-day realized attribution once a daily quote archive is collected.
+Note: When applied to a single snapshot (`straddle_scenario_grid`), outputs
+are modeled Black-76 repricing scenarios holding IV fixed — NOT observed
+daily trading P&L attribution, and excluding financing, spreads, and fees.
 """
 
 from __future__ import annotations

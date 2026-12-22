@@ -36,7 +36,12 @@ def compute_rnd(
     k_min: float = -1.2,
     k_max: float = 1.2,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray, DensitySummary]:
-    """Extract USD risk-neutral density f_Q(K) = d^2 C_usd / dK^2 (r = 0).
+    """Extract truncated USD risk-neutral density f_Q(K) = d^2 C_usd / dK^2 (r = 0).
+
+    Note: Moments and ±20% tail probabilities are diagnostic estimates computed
+    after clipping tiny numerical negatives and renormalizing over the finite
+    strike grid [F*exp(k_min), F*exp(k_max)]. Verify slice butterfly status,
+    raw integral, and mean vs. forward before treating as a validated density.
 
     Returns
     -------

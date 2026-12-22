@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "volatility-surface-lab"
 version = "0.2.0"
-description = "Deribit crypto option-chain diagnostics, arbitrage-free SVI volatility surface, Breeden-Litzenberger RND, and Greek P&L attribution"
+description = "Deribit crypto option-chain diagnostics, SVI volatility surface with arbitrage checks, Breeden-Litzenberger RND, and modeled Greek P&L decomposition"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"

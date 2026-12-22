@@ -187,9 +187,10 @@ def plot_rnd(
     ax.axvline(fwd / 1000.0, color="#0f172a", linewidth=1.1, linestyle=":", label=f"Forward F = ${fwd:,.0f}")
 
     ax.set_title(
-        f"Implied Risk-Neutral Density — {summary.expiry_utc} ({summary.tte_days:.0f}d)  |  "
-        f"Skew: {summary.skewness_rnd:+.2f}, Ex. Kurt: {summary.excess_kurtosis_rnd:+.2f}",
-        fontsize=12, fontweight="bold", pad=12,
+        f"Implied RND Diagnostic (Truncated, Renormalized) — {summary.expiry_utc} ({summary.tte_days:.0f}d)\n"
+        f"Integral {summary.integral:.4f} | Mean USD {summary.mean_usd:,.0f} vs F USD {summary.forward:,.0f} | "
+        f"Skew {summary.skewness_rnd:+.2f}, Ex. Kurt {summary.excess_kurtosis_rnd:+.2f}",
+        fontsize=10.6, fontweight="bold", pad=10,
     )
     ax.set_xlabel("Terminal BTC Price ($k)", fontsize=11)
     ax.set_ylabel("Risk-Neutral Probability Density (per $1k)", fontsize=11)
@@ -257,7 +258,7 @@ def plot_arbitrage_and_residuals(
     fig.colorbar(sc, ax=ax2, label="Days to Expiry")
     overall_rmse = float(np.sqrt(np.mean(np.square(res_bps)))) if res_bps else 0.0
     ax2.set_title(
-        f"SVI Fit Residuals Across All Expiries\nOverall RMSE: {overall_rmse:.1f} bps (0.01% vol)",
+        f"SVI Fit Residuals Across All Expiries\nPooled RMSE: {overall_rmse:.1f} bps ({overall_rmse / 100.0:.2f} vol pp)",
         fontsize=11, fontweight="bold",
     )
     ax2.set_xlabel("Log-Moneyness ln(K/F)")
@@ -292,7 +293,8 @@ def plot_greek_attribution(
     ax.bar(x, gamma, w, color="#ef4444", label="Gamma (Convexity Loss)")
     if np.any(np.abs(vega) > 1e-6):
         ax.bar(x, vega, w, bottom=np.where(vega >= 0, theta, gamma), color="#f59e0b", label="Vega (IV Move)")
-    ax.plot(x, total, color="#0f172a", marker="o", linewidth=2.2, markersize=6, label="Exact Net P&L (incl. residual)")
+    ax.plot(x, total, color="#0f172a", marker="o", linewidth=2.2, markersize=6,
+            label="Modeled Black-76 P&L (excl. financing & fees)")
 
     for xi, tot in zip(x, total):
         sign = "+" if tot >= 0 else "-"
@@ -308,8 +310,9 @@ def plot_greek_attribution(
     ax.set_xlabel("1-Day Forward Price Shock (%)", fontsize=11)
     ax.set_ylabel("P&L per 1 Short ATM Straddle (USD)", fontsize=11)
     ax.set_title(
-        f"Snapshot Scenario: Delta-Hedged Short ATM Straddle Greek P&L ({label})",
-        fontsize=12, fontweight="bold", pad=12,
+        f"Modeled 1-Day Scenario: Delta-Hedged Short ATM Straddle ({label})\n"
+        "Constant IV Black-76 repricing — excludes financing, spreads, and fees",
+        fontsize=11, fontweight="bold", pad=10,
     )
     ax.legend(loc="lower center", ncol=3, frameon=True, fontsize=9)
     fig.tight_layout()

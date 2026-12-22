@@ -1,4 +1,9 @@
-"""Gatheral raw SVI implied-variance calibration & static surface checks."""
+"""Gatheral raw SVI implied-variance calibration & static surface diagnostics.
+
+Note: Calibration uses soft penalties for variance-floor and butterfly density
+constraints (g(k) >= 0), which reduce but do NOT mathematically guarantee
+zero arbitrage violations on every expiry or extrapolated wing.
+"""
 
 from __future__ import annotations
 

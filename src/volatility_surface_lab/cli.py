@@ -111,12 +111,18 @@ def main(argv: list[str] | None = None) -> int:
     if cal_checks:
         write_csv(res_dir / "calendar_checks.csv", [c.as_row() for c in cal_checks], list(cal_checks[0].as_row()))
 
-    overall_rmse = np.sqrt(np.mean([s.rmse_vol_bps ** 2 for s in slices]))
+    slice_map = {s.expiry_ms: s for s in slices}
+    pooled_errs = [
+        (float(slice_map[q.expiry_ms].implied_vol(q.log_moneyness)) - q.mid_iv) * 10000.0
+        for q in used_quotes if q.expiry_ms in slice_map
+    ]
+    pooled_rmse = float(np.sqrt(np.mean(np.square(pooled_errs)))) if pooled_errs else 0.0
+    expiry_rmse = float(np.sqrt(np.mean([s.rmse_vol_bps ** 2 for s in slices])))
     n_bfly_ok = sum(1 for s in slices if s.butterfly_ok)
     n_cal_ok = sum(1 for c in cal_checks if c.passed)
     print(f"2. SVI Surface: {len(slices)} expiries calibrated from {len(used_quotes)} OTM quotes "
-          f"| avg RMSE={overall_rmse:.1f} bps | butterfly-free={n_bfly_ok}/{len(slices)} "
-          f"| calendar-free={n_cal_ok}/{len(cal_checks)}")
+          f"| pooled RMSE={pooled_rmse:.1f} bps ({pooled_rmse / 100.0:.2f} vol pp; equal-expiry={expiry_rmse:.1f} bps) "
+          f"| butterfly-pass={n_bfly_ok}/{len(slices)} | calendar-pass={n_cal_ok}/{len(cal_checks)}")
 
     # Select expiry closest to target_rnd_days for RND & Greek stress analysis
     target_slice = min(slices, key=lambda s: abs(s.tte * 365.0 - args.target_rnd_days))
