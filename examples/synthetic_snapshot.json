@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "source": "SYNTHETIC TEST DATA - NOT A DERIBIT MARKET OBSERVATION",
+  "currency": "BTC",
+  "capture_started_utc": "2027-01-01T00:00:00+00:00",
+  "capture_finished_utc": "2027-01-01T00:00:01+00:00",
+  "instrument_definitions": [
+    {"instrument_name":"BTC-30JAN27-90-C","expiration_timestamp":1801296000000,"strike":90,"option_type":"call"},
+    {"instrument_name":"BTC-30JAN27-100-C","expiration_timestamp":1801296000000,"strike":100,"option_type":"call"},
+    {"instrument_name":"BTC-30JAN27-110-C","expiration_timestamp":1801296000000,"strike":110,"option_type":"call"},
+    {"instrument_name":"BTC-30JAN27-90-P","expiration_timestamp":1801296000000,"strike":90,"option_type":"put"},
+    {"instrument_name":"BTC-30JAN27-100-P","expiration_timestamp":1801296000000,"strike":100,"option_type":"put"},
+    {"instrument_name":"BTC-30JAN27-110-P","expiration_timestamp":1801296000000,"strike":110,"option_type":"put"},
+    {"instrument_name":"BTC-27FEB27-90-C","expiration_timestamp":1803715200000,"strike":90,"option_type":"call"},
+    {"instrument_name":"BTC-27FEB27-100-C","expiration_timestamp":1803715200000,"strike":100,"option_type":"call"},
+    {"instrument_name":"BTC-27FEB27-110-C","expiration_timestamp":1803715200000,"strike":110,"option_type":"call"},
+    {"instrument_name":"BTC-27FEB27-90-P","expiration_timestamp":1803715200000,"strike":90,"option_type":"put"},
+    {"instrument_name":"BTC-27FEB27-100-P","expiration_timestamp":1803715200000,"strike":100,"option_type":"put"},
+    {"instrument_name":"BTC-27FEB27-110-P","expiration_timestamp":1803715200000,"strike":110,"option_type":"put"},
+    {"instrument_name":"BTC-30JAN27-120-C","expiration_timestamp":1801296000000,"strike":120,"option_type":"call"}
+  ],
+  "book_summaries": [
+    {"instrument_name":"BTC-30JAN27-90-C","bid_price":0.119,"ask_price":0.121},
+    {"instrument_name":"BTC-30JAN27-100-C","bid_price":0.039,"ask_price":0.041},
+    {"instrument_name":"BTC-30JAN27-110-C","bid_price":0.009,"ask_price":0.011},
+    {"instrument_name":"BTC-30JAN27-90-P","bid_price":0.009,"ask_price":0.011},
+    {"instrument_name":"BTC-30JAN27-100-P","bid_price":0.039,"ask_price":0.041},
+    {"instrument_name":"BTC-30JAN27-110-P","bid_price":0.119,"ask_price":0.121},
+    {"instrument_name":"BTC-27FEB27-90-C","bid_price":0.139,"ask_price":0.141},
+    {"instrument_name":"BTC-27FEB27-100-C","bid_price":0.059,"ask_price":0.061},
+    {"instrument_name":"BTC-27FEB27-110-C","bid_price":0.019,"ask_price":0.021},
+    {"instrument_name":"BTC-27FEB27-90-P","bid_price":0.019,"ask_price":0.021},
+    {"instrument_name":"BTC-27FEB27-100-P","bid_price":0.059,"ask_price":0.061},
+    {"instrument_name":"BTC-27FEB27-110-P","bid_price":0.139,"ask_price":0.141},
+    {"instrument_name":"BTC-30JAN27-120-C","bid_price":0.009,"ask_price":0.008}
+  ]
+}

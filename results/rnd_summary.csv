@@ -1,0 +1,2 @@
+expiry_utc,tte_days,forward,atm_iv,integral,mean_usd,std_usd,skewness_rnd,excess_kurtosis_rnd,prob_down_20pct_rnd,prob_down_20pct_bs,prob_up_20pct_rnd,prob_up_20pct_bs
+2027-01-29,38.3,44991.05,0.6247,0.9937,45176.31,9287.66,0.166,2.044,14.07,15.73,14.21,15.63
